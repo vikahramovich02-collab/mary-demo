@@ -7,21 +7,21 @@
 <meta name="robots" content="noindex">
 <title>Mary</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="app/styles/fonts.css?v=my3kw57g">
-<link rel="stylesheet" href="app/styles/base.css?v=my3kw57g">
-<link rel="stylesheet" href="app/styles/pages.css?v=my3kw57g">
-<link rel="stylesheet" href="app/styles/map.css?v=my3kw57g">
-<link rel="stylesheet" href="app/styles/process.css?v=my3kw57g">
-<link rel="stylesheet" href="app/styles/work.css?v=my3kw57g">
-<link rel="stylesheet" href="app/onboarding/lesson.css?v=my3kw57g">
-<link rel="stylesheet" href="app/onboarding/onboarding.css?v=my3kw57g">
-<link rel="stylesheet" href="app/onboarding/login.css?v=my3kw57g">
-<link rel="stylesheet" href="app/onboarding/tour.css?v=my3kw57g">
-<link rel="stylesheet" href="app/styles/vision.css?v=my3kw57g">
-<link rel="stylesheet" href="app/styles/hard.css?v=my3kw57g">
-<link rel="stylesheet" href="app/styles/layers.css?v=my3kw57g">
-<link rel="stylesheet" href="app/graph/graph.css?v=my3kw57g">
-<link rel="stylesheet" href="app/call/call.css?v=my3kw57g">
+<link rel="stylesheet" href="app/styles/fonts.css?v=my3l5xb2">
+<link rel="stylesheet" href="app/styles/base.css?v=my3l5xb2">
+<link rel="stylesheet" href="app/styles/pages.css?v=my3l5xb2">
+<link rel="stylesheet" href="app/styles/map.css?v=my3l5xb2">
+<link rel="stylesheet" href="app/styles/process.css?v=my3l5xb2">
+<link rel="stylesheet" href="app/styles/work.css?v=my3l5xb2">
+<link rel="stylesheet" href="app/onboarding/lesson.css?v=my3l5xb2">
+<link rel="stylesheet" href="app/onboarding/onboarding.css?v=my3l5xb2">
+<link rel="stylesheet" href="app/onboarding/login.css?v=my3l5xb2">
+<link rel="stylesheet" href="app/onboarding/tour.css?v=my3l5xb2">
+<link rel="stylesheet" href="app/styles/vision.css?v=my3l5xb2">
+<link rel="stylesheet" href="app/styles/hard.css?v=my3l5xb2">
+<link rel="stylesheet" href="app/styles/layers.css?v=my3l5xb2">
+<link rel="stylesheet" href="app/graph/graph.css?v=my3l5xb2">
+<link rel="stylesheet" href="app/call/call.css?v=my3l5xb2">
 </head>
 <body>
 <aside class="side">
@@ -67,7 +67,7 @@
   addEventListener('hashchange', () => /^#[\w-]{22}$/.test(location.hash) && location.hash !== h && location.reload());
   if (!/^[\w-]{22}$/.test(k)) return no();
   try {
-    const b = new Uint8Array(await (await fetch('map/d.bin?v=my3kw57g')).arrayBuffer()), raw = Uint8Array.from(atob(k.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+    const b = new Uint8Array(await (await fetch('map/d.bin?v=my3l5xb2')).arrayBuffer()), raw = Uint8Array.from(atob(k.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
     const ck = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
     window.MAPC = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, ck, b.slice(12))));
   } catch { return no(); }
@@ -75,7 +75,7 @@
   // адрес возвращаем целиком: его можно скопировать и обновить страницу
   const back = () => history.replaceState(null, '', location.pathname + h);
   const s = document.createElement('script');
-  s.src = 'app.js?v=my3kw57g';
+  s.src = 'app.js?v=my3l5xb2';
   s.onload = () => { document.readyState === 'complete' && dispatchEvent(new Event('load')); setTimeout(back, 300); };
   document.body.append(s);
 })();</script>

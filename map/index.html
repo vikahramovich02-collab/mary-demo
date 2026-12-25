@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mary</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="app/styles/fonts.css?v=my3hvso2">
+<link rel="stylesheet" href="app/styles/base.css?v=my3hvso2">
+<link rel="stylesheet" href="app/styles/pages.css?v=my3hvso2">
+<link rel="stylesheet" href="app/styles/map.css?v=my3hvso2">
+<link rel="stylesheet" href="app/styles/process.css?v=my3hvso2">
+<link rel="stylesheet" href="app/styles/work.css?v=my3hvso2">
+<link rel="stylesheet" href="app/onboarding/lesson.css?v=my3hvso2">
+<link rel="stylesheet" href="app/onboarding/onboarding.css?v=my3hvso2">
+<link rel="stylesheet" href="app/onboarding/login.css?v=my3hvso2">
+<link rel="stylesheet" href="app/onboarding/tour.css?v=my3hvso2">
+<link rel="stylesheet" href="app/styles/vision.css?v=my3hvso2">
+<link rel="stylesheet" href="app/styles/hard.css?v=my3hvso2">
+<link rel="stylesheet" href="app/styles/layers.css?v=my3hvso2">
+<link rel="stylesheet" href="app/graph/graph.css?v=my3hvso2">
+<link rel="stylesheet" href="app/call/call.css?v=my3hvso2">
+</head>
+<body>
+<aside class="side">
+  <div class="brand"><span class="logo"><svg width="24" height="24" viewBox="0 0 36 36" fill="none"><path fill="currentColor" d="M18.2598 0C27.9085 0 35.7305 7.82196 35.7305 17.4707C35.7304 27.1194 27.9085 34.9414 18.2598 34.9414C8.61109 34.9414 0.789124 27.1194 0.789062 17.4707C0.789062 7.82198 8.61105 3.12901e-05 18.2598 0ZM18.2559 3.17676C16.4135 3.1771 14.8162 6.48912 14.0234 11.335C13.247 7.77426 11.772 5.36925 10.0781 5.36914C7.57752 5.36914 5.5498 10.6098 5.5498 17.0742C5.54983 23.5386 7.57754 28.7793 10.0781 28.7793C11.628 28.7792 12.9944 26.7653 13.8105 23.6953C14.499 29.345 16.229 33.3531 18.2559 33.3535C19.9608 33.3535 21.4549 30.5174 22.2969 26.2539C23.1108 28.2413 24.3116 29.501 25.7236 29.5762C28.6256 29.7301 31.3166 24.826 31.7334 18.623C32.1501 12.42 30.1354 7.26647 27.2334 7.1123C25.4284 7.01655 23.7047 8.87701 22.5596 11.79C21.7943 6.69743 20.1554 3.17676 18.2559 3.17676Z"/></svg><span>mary</span><i>×</i></div></span>
+  <button class="rl" data-rail aria-label="Свернуть меню"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6l-6 6 6 6"/><path d="M19 6l-6 6 6 6"/></svg></button>
+  <nav class="nav" id="nav"></nav>
+  <div class="me"><img src="town/img/pup/head.png" alt=""><div><b>Профиль</b><small>Профиль</small></div></div>
+</aside>
+<div class="main" id="main">
+<header class="top">
+  <h1 id="title"></h1>
+  <span class="seg" id="views"></span>
+  <span class="sp"></span>
+  <span class="seg" id="mode"><button data-m="now">Как есть</button><button data-m="mary" class="on">С Mary</button></span>
+</header>
+<nav class="chips" id="chips"></nav>
+<nav class="chips" id="trail"></nav>
+
+<main class="stage" id="stage">
+  <div id="ov"></div>
+  <div id="near"></div>
+  <div class="scene" id="scene">
+    <svg id="ground" viewBox="0 0 1600 1060"></svg>
+    <div id="objs"></div>
+    <svg id="over" viewBox="0 0 1600 1060" style="pointer-events:none;z-index:15"></svg>
+    <div id="deep"></div>
+    <div id="tags"></div>
+    <div class="token" id="token"></div>
+    <div class="bubble" id="bubble"></div>
+    <div class="toast" id="toast"></div>
+    <div class="tip" id="tip"></div>
+  </div>
+</main>
+<div class="story" id="story"></div>
+<div class="zoom" id="zoom"><button data-z="out" aria-label="Отдалить">−</button><span id="zv">100%</span><button data-z="in" aria-label="Приблизить">+</button><button data-z="fit" aria-label="Показать всю карту" title="Показать всю карту"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.500H4A1.500 1.500 0 0 0 2.500 4v2M10 2.500h2A1.500 1.500 0 0 1 13.500 4v2M6 13.500H4A1.500 1.500 0 0 1 2.500 12v-2M10 13.500h2a1.500 1.500 0 0 0 1.500-1.500v-2"/></svg></button></div>
+<aside class="panel" id="panel"></aside>
+<section class="page" id="page"></section>
+<section class="proc" id="proc"></section>
+</div>
+
+<script>(async () => {
+  const h = location.hash, k = h.slice(1), no = () => { document.body.innerHTML = '<p style="margin:auto;padding:24px;font:500 18px/1.4 Onest,sans-serif;text-align:center">Откройте карту по полной ссылке</p>'; };
+  addEventListener('hashchange', () => /^#[\w-]{22}$/.test(location.hash) && location.hash !== h && location.reload());
+  if (!/^[\w-]{22}$/.test(k)) return no();
+  try {
+    const b = new Uint8Array(await (await fetch('map/d.bin?v=my3hvso2')).arrayBuffer()), raw = Uint8Array.from(atob(k.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+    const ck = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    window.MAPC = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, ck, b.slice(12))));
+  } catch { return no(); }
+  history.replaceState(null, '', location.pathname);
+  // адрес возвращаем целиком: его можно скопировать и обновить страницу
+  const back = () => history.replaceState(null, '', location.pathname + h);
+  const s = document.createElement('script');
+  s.src = 'app.js?v=my3hvso2';
+  s.onload = () => { document.readyState === 'complete' && dispatchEvent(new Event('load')); setTimeout(back, 300); };
+  document.body.append(s);
+})();</script>
+</body>
+</html>
